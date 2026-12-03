@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anh Hùng JavaScript | Huyền thoại Rồng Già</title>
+<style>
+:root{color-scheme:dark;--bg:#090d15;--panel:#111a26;--muted:#9bafc2;--gold:#f3c875;--green:#a0edb1;--red:#ff9768}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 55% 0%,#26354b 0%,#101824 43%,#080b12 100%);color:#f1f4f7;font-family:system-ui,Segoe UI,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid #536576;background:#1c2a39;border-radius:8px;padding:10px 15px;font-weight:700}button:hover:not(:disabled){background:#344759;border-color:#e8c27c}button:focus-visible,input:focus-visible{outline:2px solid #ffda92;outline-offset:3px}button:disabled{opacity:.42;cursor:default}.wrap{max-width:1360px;margin:auto;padding:25px 28px 35px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:23px}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:800}.top h1{font-family:Georgia,serif;font-size:clamp(25px,3vw,40px);line-height:1.05;letter-spacing:-.025em;margin:7px 0 0}.top h1 span{color:var(--gold)}.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.controls button{font-size:12px}.hud{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:14px;margin-bottom:12px}.fighter{border:1px solid #34475a;background:linear-gradient(110deg,#172534,#111925);border-radius:12px;padding:13px 17px;min-width:0;box-shadow:0 8px 25px #0004}.fighter.dr{background:linear-gradient(110deg,#251a23,#1b202b);border-color:#553b40}.fighter-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.fighter-title strong{font-family:Georgia,serif;font-size:19px}.tag{font-size:10px;font-weight:800;letter-spacing:.08em;color:#c7d4e3;border:1px solid #405165;border-radius:5px;padding:4px 7px}.hp-label{display:flex;justify-content:space-between;font-size:12px;color:#c3d1dd;margin-bottom:5px}.bar{height:12px;border-radius:4px;background:#080c12;border:1px solid #465568;overflow:hidden}.fill{width:100%;height:100%;background:linear-gradient(90deg,#27935f,#8ff1ac);box-shadow:0 0 15px #65ffa477;transition:width .45s}.dr .fill{background:linear-gradient(90deg,#a73437,#f39b64);box-shadow:0 0 15px #ff724477}.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#aabed1;margin-top:9px}.stats b{color:#e8eff5;font-size:13px}.round{text-align:center;color:var(--gold);font-weight:800;font-size:11px;letter-spacing:.1em}.round strong{font:700 29px Georgia,serif;display:block;margin:3px}.arena{position:relative;overflow:hidden;isolation:isolate;aspect-ratio: 2.25;min-height:320px;max-height:580px;border-radius:15px;border:1px solid #47556a;background:#111b2b;box-shadow:0 18px 45px #0007}.landscape{position:absolute;inset:0;width:100%;height:100%;z-index:0}.actor{position:absolute;bottom:8%;width:37%;height:79%;z-index:2;transform-origin:50% 90%;filter:drop-shadow(0 13px 13px #0009)}.actor svg{width:100%;height:100%;overflow:visible}.hero{left:9%}.dragon{right:5%;width:49%;height:88%}.hero .breath{animation:breathe 3s ease-in-out infinite;transform-origin:center bottom}.dragon .wing{animation:wing 3.4s ease-in-out infinite;transform-origin:55% 40%}.dragon .body-motion{animation:breathe 4s ease-in-out infinite;transform-origin:center bottom}@keyframes breathe{50%{transform:translateY(-3px) scaleY(1.012)}}@keyframes wing{50%{transform:rotate(-3deg) translateY(-3px)}}.actor.hero-attack{animation:heroattack .65s ease both}.actor.dragon-attack{animation:dragonattack .7s ease both}.actor.hit{animation:hit .42s ease both}.actor.dodge{animation:dodge .58s ease both}.actor.defeated{opacity:.35;filter:grayscale(.8);transition:opacity 1s,filter 1s}.actor.winner{filter:drop-shadow(0 0 18px #ffe0a0)}@keyframes heroattack{35%{transform:translateX(29%) rotate(8deg)}65%{transform:translateX(18%) rotate(-5deg)}}@keyframes dragonattack{35%{transform:translateX(-13%) rotate(-5deg)}65%{transform:translateX(-7%)}}@keyframes hit{20%{filter:brightness(2.6) drop-shadow(0 0 16px #fff3ad);transform:translateX(8px)}45%{transform:translateX(-8px)}70%{transform:translateX(5px)}}@keyframes dodge{35%{transform:translateY(-14%) translateX(9%) rotate(4deg);opacity:.55}}.arena.shake{animation:shake .38s both}@keyframes shake{20%,60%{transform:translateX(3px)}40%,80%{transform:translateX(-3px)}}.fx{position:absolute;inset:0;pointer-events:none;z-index:4;width:100%;height:100%}.arena-label{position:absolute;top:12px;left:15px;color:#d0deeb;letter-spacing:.14em;font-size:10px;z-index:3;background:#101622ba;padding:8px 12px;border:1px solid #6e7e8a55;border-radius:6px}.arena-label span{color:#f4cc84}.banner{position:absolute;z-index:5;left:50%;top:15%;transform:translate(-50%,-50%);text-align:center;color:#fff3ce;font:700 clamp(16px,3vw,35px) Georgia,serif;text-shadow:0 3px 9px #000,0 0 16px #f0b95c;pointer-events:none;opacity:0;width:90%}.banner.pop{animation:banner 1.1s both}@keyframes banner{0%{opacity:0;transform:translate(-50%,-35%) scale(.8)}20%,65%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%)}}.float{position:absolute;z-index:6;font-size:clamp(18px,3vw,36px);font-weight:900;text-shadow:0 3px 3px #000,0 0 15px currentColor;animation:float 1s ease-out both;pointer-events:none;transform:translateX(-50%);white-space:nowrap}.float.hero-side{left:30%;top:39%;color:#ffb589}.float.dragon-side{left:70%;top:32%;color:#ffdf86}.float.miss{color:#b7e9fa}@keyframes float{0%{opacity:0;translate:0 10px;scale:.7}20%{opacity:1;scale:1.1}65%{opacity:1}100%{opacity:0;translate:0 -70px}}.status{display:flex;align-items:center;justify-content:space-between;gap:10px;position:absolute;bottom:0;left:0;right:0;z-index:5;padding:12px 17px;background:linear-gradient(0deg,#060b14ed,#060b1477);font-size:12px;color:#d7e2ed}.status strong{color:var(--gold)}.lower{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:14px}.panel{background:#111a25d9;border:1px solid #344152;border-radius:12px;padding:16px 19px;min-width:0}.panel h2{margin:0 0 10px;font-size:14px;letter-spacing:.05em;color:#dce7f0}.panel .sub{font-size:11px;color:var(--muted);margin-top:4px}.story,.log{height:180px;overflow:auto;scrollbar-color:#4c6071 #101822;font-size:12px;line-height:1.6}.story>div{border-bottom:1px solid #ffffff0b;padding:4px 0;color:#b9c8d7}.log-entry{display:flex;gap:10px;border-bottom:1px solid #ffffff0d;padding:6px 0;color:#d4e0eb}.log-entry time{min-width:36px;color:#93a6b9;font-size:10px;letter-spacing:.06em}.log-entry.good span{color:#c2f2bd}.log-entry.bad span{color:#ffb89e}.log-entry.crit span{color:#ffdc8c}.modal{position:absolute;inset:0;z-index:8;background:#060b16a0;display:grid;place-items:center;padding:14px;backdrop-filter:blur(4px)}.modal[hidden]{display:none}.dialog{width:min(480px,100%);background:linear-gradient(145deg,#1a283a,#111924);border:1px solid #9a8356;box-shadow:0 18px 65px #000b;border-radius:15px;text-align:center;padding:24px}.dialog .eyebrow{font-size:10px}.dialog h2{font:700 clamp(22px,3vw,34px) Georgia,serif;margin:10px 0;color:#ffe2a5}.dialog p{color:#c2d0df;font-size:13px;line-height:1.6;margin:7px 0 15px}.primary{background:linear-gradient(120deg,#e5b969,#ae7639);color:#17140e;border-color:#ffd495;box-shadow:0 4px 20px #c5904033}.primary:hover:not(:disabled){background:#ffe0a2;color:#1b1711}.dialog input{background:#09121e;border:1px solid #65768a;border-radius:8px;color:#fff;padding:11px 12px;width:100%;margin:0 0 12px}.choices{display:grid;gap:8px;text-align:left}.choices button{text-align:left;display:flex;justify-content:space-between;align-items:center}.choices button small{color:#abc2d8;font-weight:500;font-size:10px}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.footer{display:flex;justify-content:space-between;gap:10px;color:#8295a9;font-size:11px;margin-top:16px}.footer b{color:#c4d3e0}@media(max-width:760px){.wrap{padding:14px 10px}.top{align-items:flex-start;flex-direction:column;gap:12px}.hud{grid-template-columns:1fr 46px 1fr;gap:6px}.fighter{padding:9px}.fighter-title strong{font-size:14px}.tag{font-size:8px;padding:3px}.stats{gap:7px;font-size:10px}.stats b{font-size:11px}.round strong{font-size:21px}.round{font-size:8px}.arena{aspect-ratio:1.35;min-height:330px}.hero{left:3%;width:46%}.dragon{right:0;width:56%}.actor{height:70%;bottom:10%}.dragon{height:77%}.lower{grid-template-columns:1fr}.dialog{padding:15px}.status{font-size:10px;padding:10px}.footer{flex-direction:column}}@media(prefers-reduced-motion:reduce){.hero .breath,.dragon .wing,.dragon .body-motion{animation:none}.actor.hero-attack,.actor.dragon-attack,.actor.hit,.actor.dodge,.arena.shake{animation:none}}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="eyebrow">CHƯƠNG 04 / HÀNH TRÌNH JAVASCRIPT</div><h1>Anh Hùng <span>JavaScript</span></h1></div><div class="controls"><button id="sound" aria-pressed="true">Âm thanh: Bật</button><button id="speed">Tốc độ: 1×</button><button id="restart">Chơi lại</button></div></header>
+<section class="hud" aria-label="Chỉ số"><div class="fighter"><div class="fighter-title"><strong>Anh Hùng</strong><span class="tag" id="heroClass">CẤP 1</span></div><div class="hp-label"><span>HP</span><span id="heroHP">— / 105</span></div><div class="bar"><div class="fill" id="heroBar"></div></div><div class="stats"><span>STR <b id="str">—</b></span><span>AGI <b id="agi">—</b></span><span>INT <b id="int">—</b></span><span>XP <b id="xp">0</b></span></div></div><div class="round">LƯỢT<strong id="round">00</strong>ĐẤU</div><div class="fighter dr"><div class="fighter-title"><strong>Rồng Già</strong><span class="tag">BOSS</span></div><div class="hp-label"><span>HP</span><span id="dragonHP">600 / 600</span></div><div class="bar"><div class="fill" id="dragonBar"></div></div><div class="stats"><span>STR <b>100</b></span><span>AGI <b>15</b></span><span>INT <b>80</b></span></div></div></section>
+<section class="arena" id="arena" aria-label="Đấu trường giả tưởng">
+<svg class="landscape" viewBox="0 0 1200 535" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#10162b"/><stop offset=".53" stop-color="#3c5365"/><stop offset="1" stop-color="#c0835a"/></linearGradient><radialGradient id="moonHalo"><stop stop-color="#e1dbb2" stop-opacity=".53"/><stop offset="1" stop-color="#c6d7ef" stop-opacity="0"/></radialGradient><linearGradient id="mount" x2="0" y2="1"><stop stop-color="#405367"/><stop offset="1" stop-color="#1b2938"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#313d42"/><stop offset="1" stop-color="#101820"/></linearGradient><linearGradient id="lava" x2="1" y2="0"><stop stop-color="#f49d52" stop-opacity="0"/><stop offset=".48" stop-color="#f6b867"/><stop offset="1" stop-color="#f49d52" stop-opacity="0"/></linearGradient><radialGradient id="vignette"><stop offset=".45" stop-color="#07111d" stop-opacity="0"/><stop offset="1" stop-color="#02070d" stop-opacity=".8"/></radialGradient><pattern id="stone" width="120" height="40" patternUnits="userSpaceOnUse"><path d="M0 1H120M15 1v20m60 0v19M0 21h120" stroke="#92a3ab" opacity=".13" fill="none"/></pattern></defs>
+<rect width="1200" height="535" fill="url(#sky)"/><circle cx="810" cy="100" r="170" fill="url(#moonHalo)"/><circle cx="810" cy="100" r="61" fill="#d9d9c2" opacity=".88"/><path d="M0 169L100 119 157 156 255 57 332 157 393 117 495 207 620 103 713 194 827 139 938 190 1084 86 1200 171V390H0Z" fill="#44576b"/><path d="M0 244L103 172 176 217 258 138 320 207 411 162 530 246 620 169 700 215 781 151 890 235 1012 167 1090 228 1200 164V410H0Z" fill="url(#mount)"/><g fill="#adb8b6" opacity=".18"><path d="M255 57l-38 56 35-10 15 14 9-18 27 19Z"/><path d="M620 103l-36 40 30-10 18 14 19-8Z"/><path d="M1084 86l-44 49 38-13 17 12 10-15 24 20Z"/></g><path d="M0 300Q170 260 340 299T700 290T1200 278V420H0Z" fill="#20333b" opacity=".6"/><g fill="#17252e"><path d="M0 120L35 130 46 305 5 349Z"/><path d="M43 187l19 15 20 141-60 20Z"/><path d="M1200 80l-54 45-13 199 67 47Z"/><path d="M1120 195l-20 12-10 139 63 15Z"/></g><g fill="#263139" stroke="#516066" stroke-width="2"><path d="M64 359V197l30-24 42 10v176Z"/><path d="M122 359V217h28v-14h27v16h36v140Z"/><path d="M956 359V224h24v-21h35v16h30v-40l31-19 37 13v187Z"/><path d="M80 198h52m-55 41h50m-50 40h50m889-33h70m-70 40h70" fill="none" opacity=".5"/></g><path d="M0 370Q160 351 360 374T770 362T1200 367V535H0Z" fill="url(#floor)"/><path d="M0 390Q200 370 400 390T800 386T1200 391" stroke="#687776" opacity=".4" fill="none"/><path d="M0 411H1200V535H0Z" fill="url(#stone)"/><path d="M0 475H1200M600 385L180 535M600 385l450 150M600 385l-135 150M600 385l142 150" stroke="#65727a" stroke-width="1.5" opacity=".18"/><path d="M75 466l130-4 37 10 74-5m484 17 89-7 24 5 140-6" stroke="url(#lava)" stroke-width="3" fill="none"/><ellipse cx="600" cy="422" rx="520" ry="54" fill="#02090e" opacity=".23"/><rect width="1200" height="535" fill="url(#vignette)"/></svg>
+<div class="actor hero" id="hero"><svg viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="armor" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b6dcc4"/><stop offset=".25" stop-color="#5d967b"/><stop offset=".65" stop-color="#244f48"/><stop offset="1" stop-color="#142b32"/></linearGradient><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#d4e4df"/><stop offset=".32" stop-color="#839a9a"/><stop offset=".65" stop-color="#304752"/><stop offset="1" stop-color="#0e212a"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff1b2"/><stop offset=".4" stop-color="#b68a41"/><stop offset="1" stop-color="#543c24"/></linearGradient><linearGradient id="cape" x2="1" y2="1"><stop stop-color="#223e45"/><stop offset="1" stop-color="#0a1925"/></linearGradient><radialGradient id="aura"><stop stop-color="#8affb8" stop-opacity=".6"/><stop offset="1" stop-color="#8affb8" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="173" cy="393" rx="120" ry="15" fill="#050b11" opacity=".7"/><g class="breath" stroke="#111e26" stroke-width="3" stroke-linejoin="round"><path d="M115 111Q70 119 59 190L22 350 100 323 128 356 157 295 187 164Z" fill="url(#cape)"/><path d="M90 152L65 306 42 333M106 182L91 306" fill="none" stroke="#4c706b" stroke-width="3" opacity=".5"/>
+<path d="M118 249L168 257 169 319 147 375 148 390 92 390 97 369 106 316Z" fill="url(#armor)"/><path d="M174 255l45-8 31 59 6 65 19 18-59 1-7-29-33-48Z" fill="url(#armor)"/><path d="M106 321l38-8 15 18-14 47-45 4Z M204 320l35-12 12 24 3 44-42-5Z" fill="url(#steel)"/><path d="M94 374l54-2 12 17-6 9H85l-5-10Z M211 370l44 1 26 18-6 9h-61l-8-9Z" fill="#192a32"/><path d="M116 250l54 9 51-8 2 23-50 15-58-14Z" fill="url(#gold)"/><path d="M157 258h31v25h-31Z" fill="url(#steel)"/>
+<path d="M121 105l32-19 44 5 37 26 3 70-22 63-42 14-54-17-26-62Z" fill="url(#armor)"/><path d="M112 136l42-24 19 12 22-12 31 19-4 53-49 34-49-26Z" fill="url(#steel)"/><path d="M126 144l28-16 19 10 22-10 19 15-4 27-37 30-37-22Z" fill="url(#armor)"/><path d="M145 157l28-9 27 9-13 8-14 18-14-18Z" fill="url(#gold)"/><path d="M128 209l43 13 44-15-3 31-40 13-42-15Z" fill="#203b3b"/><path d="M136 220l34 10 34-10m-65 11 31 10 29-9" stroke="#7fa89a" fill="none" opacity=".8"/>
+<path d="M118 109l-31-10-38 22-14 37 26 25 42-13 19-32Z" fill="url(#gold)"/><path d="M112 115l-27-7-29 18-10 28 19 16 33-12Z" fill="url(#armor)"/><path d="M226 110l25-13 34 18 17 36-20 28-41-7-17-28Z" fill="url(#gold)"/><path d="M237 116l18-9 25 14 13 28-15 18-31-7Z" fill="url(#armor)"/><path d="M69 178l30-8 16 38-10 38-28 3-21-35Z" fill="url(#armor)"/><path d="M77 224l28-10 20 14-1 29-31 10-19-16Z" fill="url(#steel)"/><path d="M248 178l34-4 9 43-19 32-29-11-4-25Z" fill="url(#armor)"/><path d="M250 222l26 10 17-18 12 20-23 36-30-12-8-19Z" fill="url(#steel)"/>
+<path d="M139 38l31-16 32 9 20 26-6 41-23 24-39-1-24-24-6-31Z" fill="url(#steel)"/><path d="M136 48l34-17 27 8 17 24-13 15-60-2-9-14Z" fill="url(#armor)"/><path d="M141 77l19 5h29l18-7-6 27-20 12-24-5-13-14Z" fill="#18282f"/><path d="M144 75l26 6 32-7-4 8-27 7-24-7Z" fill="#d0ffbd" stroke="#64b88d" stroke-width="2"/><path d="M171 32l8 4 4 40-12 4-11-4 5-38Z" fill="url(#gold)"/><path d="M155 97h9m7 4h9m7-4h8" stroke="#8ea4a1" stroke-width="3"/>
+<g transform="translate(115 240) rotate(-18)"><path d="M-31-14L0-27 31-14 28 37 0 64-28 37Z" fill="url(#gold)"/><path d="M-23-8L0-18 23-8 20 32 0 53-20 32Z" fill="url(#armor)"/><path d="M0-10l13 20-13 22-13-22Z" fill="url(#steel)"/><circle cy="10" r="5" fill="#b8ffcf"/></g>
+<g transform="translate(284 239) rotate(20)"><ellipse cx="0" cy="-102" rx="40" ry="105" fill="url(#aura)" stroke="none"/><path d="M-8-19L-11-141 0-171 11-141 8-19Z" fill="url(#steel)" stroke="#b4dbc8" stroke-width="2"/><path d="M0-155V-22" stroke="#d2fbd9" stroke-width="2"/><path d="M-24-18Q0-28 24-18l-5 10-15-3v30h-8v-30l-15 3Z" fill="url(#gold)"/><path d="M-6 9h12v23H-6Z" fill="#553c2c"/><circle cy="34" r="7" fill="url(#gold)"/></g></g></svg></div>
+<div class="actor dragon" id="dragon"><svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dscale" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e2a675"/><stop offset=".24" stop-color="#985844"/><stop offset=".57" stop-color="#613849"/><stop offset="1" stop-color="#291f32"/></linearGradient><linearGradient id="dwing" x2="1" y2="1"><stop stop-color="#bc6b5b"/><stop offset=".6" stop-color="#68394f"/><stop offset="1" stop-color="#27263a"/></linearGradient><linearGradient id="dplate" x2="1" y2="1"><stop stop-color="#f0be83"/><stop offset=".45" stop-color="#aa7153"/><stop offset="1" stop-color="#53333a"/></linearGradient><linearGradient id="horn" x2="1" y2="1"><stop stop-color="#f0d4a1"/><stop offset="1" stop-color="#735145"/></linearGradient><radialGradient id="eyeGlow"><stop stop-color="#fff9b5"/><stop offset=".35" stop-color="#ffb453"/><stop offset="1" stop-color="#f5823e" stop-opacity="0"/></radialGradient><pattern id="scales" width="24" height="17" patternUnits="userSpaceOnUse"><path d="M0 0Q12 16 24 0M-12 9Q0 25 12 9M12 9Q24 25 36 9" fill="none" stroke="#f4ad82" stroke-width="1" opacity=".22"/></pattern></defs>
+<ellipse cx="290" cy="385" rx="205" ry="21" fill="#070a11" opacity=".66"/><g class="body-motion" stroke="#281f2b" stroke-width="3" stroke-linejoin="round">
+<path d="M341 266Q414 232 462 270T507 315Q520 353 474 373Q441 388 421 368Q470 366 469 334Q465 301 421 307L340 338Z" fill="url(#dscale)"/><path d="M353 277Q435 253 471 298" fill="none" stroke="#dd9069" stroke-width="4" opacity=".55"/><path d="M401 261l11-17 9 23 18-12 6 22 19-4 2 21" fill="url(#horn)"/>
+<g class="wing"><path d="M302 224Q276 119 209 54L143 24Q162 65 135 100Q183 86 201 119Q182 136 186 180Q216 151 244 184Q241 215 262 242Z" fill="url(#dwing)"/><path d="M296 225L209 54 143 24M270 225L201 119 135 100M266 236L244 184 186 180" stroke="#d19072" stroke-width="4" fill="none" opacity=".7"/>
+<path d="M303 236Q310 110 391 60L477 17Q451 60 490 99Q436 83 419 124Q451 147 463 190Q419 172 391 200Q395 224 410 255Q362 234 340 273Z" fill="url(#dwing)"/><path d="M319 238Q347 118 391 60L477 17M331 244L419 124 490 99M340 260L391 200 463 190" fill="none" stroke="#dd9b79" stroke-width="5" opacity=".65"/><path d="M339 214Q365 143 405 111M362 230Q405 196 433 191" stroke="#492b43" fill="none" stroke-width="2"/></g>
+<path d="M299 257Q254 224 212 246L173 294 174 331 152 360 120 373 169 378 205 364 235 311 285 312Z" fill="url(#dscale)"/><path d="M274 223Q343 197 385 246Q405 285 382 321Q361 349 305 345L248 326 224 296 233 255Z" fill="url(#dscale)"/><path d="M274 223Q343 197 385 246Q405 285 382 321Q361 349 305 345L248 326 224 296 233 255Z" fill="url(#scales)"/>
+<path d="M328 275Q365 260 380 290L369 338 389 357 420 368 419 377 363 379 342 367 326 336 302 313Z" fill="url(#dscale)"/><path d="M343 302l25 10-7 27-16-9Z" fill="url(#dplate)"/><path d="M233 267Q260 273 265 302L239 337 249 360 280 372 277 380 222 380 211 365 207 333Z" fill="url(#dscale)"/><path d="M218 338l21-3 6 19-23 5Z" fill="url(#dplate)"/><path d="M118 373l20-14-1 15 16-13-1 15 17-10 2 13Z M251 371l13-11 1 13 14-7-2 13Z M390 362l13-9 3 13 14-6 1 15Z" fill="url(#horn)"/>
+<path d="M280 268Q242 245 224 209Q201 159 166 149L129 160 121 193Q171 207 183 256Q202 304 246 318Z" fill="url(#dscale)"/><path d="M153 179Q186 196 197 239Q216 290 250 302L264 280Q228 252 214 217Q198 174 167 162Z" fill="url(#dplate)"/><path d="M167 188l22-6m-12 22 23-6m-14 24 23-6m-16 25 24-7m-13 25 24-9m-12 23 23-8m-9 20 19-6" stroke="#69453f" fill="none" stroke-width="3"/><path d="M168 151l6-26 15 30 10-13 10 29 14-8 5 30 15-4 7 34 17-6 13 29 20-12 16 24 25-20 13 26 19-13 5 23" fill="url(#horn)"/>
+<path d="M162 155L135 118 105 108 80 122 64 143 37 151 24 167 45 183 80 188 109 178 129 193 156 180Z" fill="url(#dscale)"/><path d="M110 118L92 85 89 61 111 80 129 116M138 121l12-35 23-21-8 31-10 39" fill="url(#horn)"/><path d="M83 133L108 122 133 134 124 150 101 155 85 148Z" fill="url(#dplate)"/><path d="M35 155l34-7 17 10-9 10-40 3Z" fill="#865346"/><path d="M37 175Q78 184 109 167" stroke="#291f2b" stroke-width="4" fill="none"/><path d="M59 180l8 10 8-9 7 7 10-13" fill="url(#horn)" stroke-width="1.5"/><path d="M100 138l24-5-4 9-17 4Z" fill="#ffdd85" stroke="#4a2929" stroke-width="2"/><ellipse cx="113" cy="139" rx="18" ry="11" fill="url(#eyeGlow)" stroke="none"/><path d="M113 134l1 10" stroke="#211b27" stroke-width="2.8"/><path d="M47 157l8-3m84-9 11-5m-13 22 13-5" stroke="#e9a67c" stroke-width="2" fill="none"/><path d="M138 171l13 17 9-13" fill="url(#horn)"/></g></svg></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas><div class="arena-label"><span>◆</span> THUNG LŨNG CỔ ĐẠI</div><div class="banner" id="banner"></div><div class="status"><strong id="phase">Sẵn sàng</strong><span id="eventText" aria-live="polite">Bắt đầu để bước vào hành trình.</span></div>
+<div class="modal" id="modal"><div class="dialog" id="dialog" role="dialog" aria-modal="true"><div class="eyebrow">QUEST / 01–05</div><h2>Huyền thoại Rồng Già</h2><p>Khởi tạo anh hùng, chọn phân cấp và theo dõi cuộc đối đầu giả tưởng. Chỉ số, xác suất và kết quả tuân theo JavaScript gốc.</p><button class="primary" id="start">Bắt đầu hành trình</button><p style="font-size:11px;margin-bottom:0">Âm thanh tổng hợp · Hoạt ảnh 2D · Chơi ngoại tuyến</p></div></div></section>
+<section class="lower"><div class="panel"><h2>Hành trình nhân vật</h2><div class="story" id="story" aria-live="polite"><div>Chưa bắt đầu.</div></div></div><div class="panel"><h2>Nhật ký trận đấu</h2><div class="log" id="log" role="log"><div class="log-entry"><time>—</time><span>Nhật ký sẽ xuất hiện khi trận đấu bắt đầu.</span></div></div></div></section><footer class="footer"><span><b>JavaScript Lab</b> · Logic gốc + SVG, CSS, Canvas, Web Audio</span><span>Không cần thư viện hoặc kết nối mạng.</span></footer></main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let audio=null, muted=false, speed=1, started=false, runId=0, currentRound=0, activeFinish=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=$('fx'),ctx=canvas.getContext('2d'); let W=0,H=0,dpr=1,particles=[],effects=[],frame=0,last=performance.now();
+function resize(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(canvas);resize();
+// Separate deterministic visual PRNG: battle Math.random calls remain unchanged.
+let fxSeed=271828;function visualRandom(){fxSeed=(Math.imul(fxSeed,1664525)+1013904223)>>>0;return fxSeed/4294967296}
+function spark(x,y,color,count=30){if(reduced)return;for(let i=0;i<count;i++){let a=visualRandom()*Math.PI*2,s=30+visualRandom()*180;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.35+visualRandom()*.55,max:.9,r:1+visualRandom()*3,color})}}
+function effect(type){if(reduced)return;let duration=type==='fire'?.6:.45;effects.push({type,age:0,duration});if(type==='slash')spark(W*.7,H*.5,'#c7ffbb',36);if(type==='fire')spark(W*.3,H*.55,'#ffac59',42);if(type==='win')for(let i=0;i<7;i++)spark(W*(.1+visualRandom()*.8),H*(.15+visualRandom()*.55),'#ffd58b',19)}
+function draw(now){let dt=Math.min(.04,(now-last)/1000);last=now;ctx.clearRect(0,0,W,H);if(!reduced){for(let i=0;i<22;i++){const x=((i*97.7+now*.014*(i%3+1))%W),y=H-((i*43.2+now*.012*(i%4+1))%H);ctx.globalAlpha=.12+.22*(Math.sin(now*.002+i)+1)/2;ctx.fillStyle=i%2?'#f7c78b':'#b1e4db';ctx.beginPath();ctx.arc(x,y,1+i%3*.45,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
+for(const e of effects){e.age+=dt;let t=e.age/e.duration;if(t>=1)continue;ctx.save();ctx.globalAlpha=Math.sin(Math.PI*t);ctx.lineCap='round';if(e.type==='slash'){let x=W*(.48+.22*t),y=H*.44;ctx.shadowBlur=22;ctx.shadowColor='#b8ffbd';ctx.strokeStyle='#e1ffdc';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,y,W*.10,H*.23,-.65,-1.4,1.35);ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#74e5ae';ctx.beginPath();ctx.ellipse(x-10,y+8,W*.12,H*.24,-.65,-1.4,1.35);ctx.stroke()}else if(e.type==='fire'){let x=W*(.67-.37*t),y=H*(.43+.09*t),r=H*(.045+.025*t);let g=ctx.createRadialGradient(x,y,1,x,y,r*2.5);g.addColorStop(0,'#fff6c7');g.addColorStop(.27,'#ffcb72');g.addColorStop(.55,'#f77339aa');g.addColorStop(1,'#f74a1900');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fda45f88';ctx.lineWidth=r;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+r*4,y-r*.3);ctx.stroke()}ctx.restore()}
+effects=effects.filter(e=>e.age<e.duration);for(const p of particles){p.life-=dt;if(p.life<=0)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=90*dt;ctx.globalAlpha=Math.min(1,p.life/.25);ctx.fillStyle=p.color;ctx.shadowBlur=7;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);frame=requestAnimationFrame(draw)}frame=requestAnimationFrame(draw);
+function initAudio(){if(muted)return;try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}}
+function tone(f1,f2,dur,type='sine',vol=.09,offset=0){if(muted||!audio||audio.state!=='running')return;const t=audio.currentTime+offset,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+.02)}
+function sound(kind){if(kind==='slash'){tone(820,120,.24,'triangle',.08);tone(145,48,.19,'sine',.12,.08)}else if(kind==='fire'){tone(95,32,.44,'sawtooth',.06);tone(480,70,.31,'triangle',.08)}else if(kind==='crit'){tone(700,140,.3,'triangle',.13);tone(150,40,.32,'sine',.13);tone(1040,560,.2,'sine',.04)}else if(kind==='miss'){tone(430,810,.17,'sine',.045)}else if(kind==='win'){[261.63,329.63,392,523.25,659.25].forEach((f,i)=>tone(f,f,.42,'triangle',.065,i*.12))}else if(kind==='lose'){[220,174.61,130.81].forEach((f,i)=>tone(f,f*.96,.4,'triangle',.065,i*.16))}else{tone(523,660,.12,'sine',.045)}}
+$('sound').onclick=()=>{muted=!muted;$('sound').textContent='Âm thanh: '+(muted?'Tắt':'Bật');$('sound').setAttribute('aria-pressed',String(!muted));if(!muted){initAudio();sound('click')}else if(audio)audio.suspend().catch(()=>{})};$('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent='Tốc độ: '+speed+'×'};$('restart').onclick=()=>location.reload();
+function wait(ms){return new Promise(r=>setTimeout(r,reduced?Math.min(ms,220):ms/speed))}
+function log(text,type=''){let row=document.createElement('div');row.className='log-entry '+type;let t=document.createElement('time');t.textContent=currentRound?String(currentRound).padStart(2,'0'):'—';let s=document.createElement('span');s.textContent=text;row.append(t,s);$('log').append(row);$('log').scrollTop=$('log').scrollHeight}
+function writeStory(text){const row=document.createElement('div');row.textContent=String(text).replace(/^<br>/,'');$('story').append(row);$('story').scrollTop=$('story').scrollHeight}
+function showModal(title,desc){$('modal').hidden=false;$('dialog').replaceChildren();let e=document.createElement('div');e.className='eyebrow';e.textContent='HÀNH TRÌNH JAVASCRIPT';let h=document.createElement('h2');h.textContent=title;let p=document.createElement('p');p.textContent=desc;$('dialog').append(e,h,p);return $('dialog')}
+function ask(question,initial){return new Promise(resolve=>{let isName=question.startsWith('Bạn tên');const d=showModal(isName?'Xác nhận tên':'Chọn phân cấp',question);let done=false;const finish=v=>{if(done)return;done=true;initAudio();sound('click');$('modal').hidden=true;resolve(v)};if(isName){const form=document.createElement('form'),i=document.createElement('input');i.placeholder='Nhập tên của bạn';i.value=initial||'';i.setAttribute('aria-label','Tên');const b=document.createElement('button');b.className='primary';b.textContent='Xác nhận';b.type='submit';form.append(i,b);form.onsubmit=e=>{e.preventDefault();finish(i.value)};d.append(form);i.focus()}else{let choices=document.createElement('div');choices.className='choices';for(const [v,n,detail] of [['a','Chiến Binh','STR +15 · AGI −10 · INT −5'],['b','Sát Thủ','STR −15 · AGI +10 · INT +5'],['c','Thợ Săn','STR −15 · INT +15'],['','Bỏ qua','Không thay đổi chỉ số']]){let b=document.createElement('button'),a=document.createElement('span'),s=document.createElement('small');a.textContent=(v?v.toUpperCase()+' · ':'')+n;s.textContent=detail;b.append(a,s);b.onclick=()=>finish(v);choices.append(b)}d.append(choices);choices.firstChild.focus()}})}
+function setRound(n){currentRound=n;$('round').textContent=String(n).padStart(2,'0');$('phase').textContent='Lượt '+n}
+function paintHUD(s){const val=(n,max)=>Math.max(0,Math.min(max,n));$('heroHP').textContent=val(s.health,105)+' / 105';$('dragonHP').textContent=val(s.dragonHealth,600)+' / 600';$('heroBar').style.width=val(s.health,105)/105*100+'%';$('dragonBar').style.width=val(s.dragonHealth,600)/600*100+'%';$('heroClass').textContent='CẤP '+s.level+(s.phancap?' · '+s.phancap:'');$('str').textContent=s.strength;$('agi').textContent=s.agility;$('int').textContent=s.intel;$('xp').textContent=s.xp}
+function startArena(){$('modal').hidden=true;$('phase').textContent='Bắt đầu';$('eventText').textContent='Cuộc đối đầu đã bắt đầu.';log('Bắt đầu trận đấu!','good')}
+function animate(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),760)}
+function banner(msg){let b=$('banner');b.classList.remove('pop');b.textContent=msg;void b.offsetWidth;b.classList.add('pop')}
+function floating(text,side,miss=false){let el=document.createElement('div');el.className='float '+side+'-side'+(miss?' miss':'');el.textContent=text;$('arena').append(el);setTimeout(()=>el.remove(),1050)}
+async function showEvent(s,text){let type='',isHero=text.includes('cho Rồng'),crit=text.startsWith('CHÍ MẠNG'),miss=text.startsWith('XÍ HỤT'),win=text.startsWith('CHIẾN THẮNG'),lose=text.startsWith('THẤT BẠI');$('eventText').textContent=text;
+if(win||lose){paintHUD(s);log(text,win?'good':'bad');banner(win?'CHIẾN THẮNG':'THẤT BẠI');$(win?'dragon':'hero').classList.add('defeated');$(win?'hero':'dragon').classList.add('winner');sound(win?'win':'lose');if(win)effect('win');await wait(1250);return}
+if(miss){let dragonMiss=text.includes('Rồng đã');animate($(dragonMiss?'hero':'dragon'),dragonMiss?'hero-attack':'dragon-attack');animate($(dragonMiss?'dragon':'hero'),'dodge');floating('NÉ ĐÒN',dragonMiss?'dragon':'hero',true);sound('miss');type=dragonMiss?'':'good'}else{animate($(isHero?'hero':'dragon'),isHero?'hero-attack':'dragon-attack');effect(isHero?'slash':'fire');sound(crit?'crit':isHero?'slash':'fire');if(crit){banner('CHÍ MẠNG!');animate($('arena'),'shake')}await wait(200);animate($(isHero?'dragon':'hero'),'hit');let m=text.match(/(\d+) điểm/);if(m)floating('−'+m[1],isHero?'dragon':'hero');type=crit?'crit':isHero?'good':'bad'}paintHUD(s);log(text,type);await wait(850)}
+async function runGame(){
+$('story').replaceChildren();$('log').replaceChildren();
+// Presentation snapshots only: reads the current variables without changing them.
+function snapshot(){return {level,xp,strength,agility,intel,phancap,health,dragonHealth}}
+function updateHUD(){paintHUD(snapshot())}
+/* BEGIN USER LOGIC — original equations, branches, loop and random draws; only I/O adapters and visual hooks changed. */
+var name = "Huy";
+var mssv = 88234020324;
+
+writeStory("Tôi tên là " + name + " – MSSV: " + mssv + " sẽ quyết tâm trở thành 1 anh hùng JS");
+
+var level = 1;
+var xp = 0;
+var skillPoints = 5;
+
+level++;
+xp = 150 * (level - 1) + 200;
+skillPoints = skillPoints + xp / 10;
+
+writeStory("<br>" + name + " sẽ là Anh Hùng Javascript");
+writeStory("<br>" + "Cấp độ hiện tại của bạn là " + level);
+
+var strength = 0.6 * skillPoints + 0.1 * xp;
+var agility = 0.2 * skillPoints + 0.2 * xp;
+var intel = 0.2 * skillPoints + 10 * level;
+
+writeStory("<br>" + "Chỉ số strength của bạn là " + strength);
+writeStory("<br>" + "Chỉ số agility của bạn là " + agility);
+writeStory("<br>" + "Chỉ số intelligence của bạn là " + intel);
+
+level = 3;
+
+writeStory("<br>" + "LEVEL UP! Chúc mừng bạn lên cấp 3! XP +200");
+
+xp = xp + 200;
+
+var tenNhap = await ask("Bạn tên gì?", "");
+
+if (name === tenNhap) {
+    console.log("Chính xác! Bạn có trí nhớ rất tốt! intel +5!");
+    intel += 5;
+}
+else {
+    console.log("Tệ thật! Tên chính mình mà không nhớ sao?! intel -5!");
+    intel -= 5;
+}
+
+var luachon = await ask("Bạn muốn chọn phân cấp nào? a: Chiến Binh | b: Sát Thủ | c: Thợ Săn");
+
+var phancap = "";
+
+switch (luachon) {
+    case "a":
+        phancap = "Chiến Binh";
+        strength += 15;
+        agility -= 10;
+        intel -= 5;
+        break;
+
+    case "b":
+        phancap = "Sát Thủ";
+        strength -= 15;
+        agility += 10;
+        intel += 5;
+        break;
+
+    case "c":
+        phancap = "Thợ Săn";
+        strength -= 15;
+        intel += 15;
+        break;
+
+    default:
+        break;
+}
+
+level = 4;
+
+writeStory("<br>" + "LEVEL UP! Chúc mừng bạn lên cấp 4! XP +700");
+
+xp += 700;
+
+/* ========================================================
+Trước khi vào trận chiến, cần xem lại các chỉ số của bạn
+và xem xét các thông tin của đối thủ.
+========================================================*/
+
+level = 5; // Đảm bảo bạn sẽ ở cấp độ 5
+
+var health = level + 100;
+
+console.log(strength); // Chỉ số sức mạnh
+console.log(agility); // Chỉ số né đòn
+console.log(intel); // Chỉ số chí mạng
+
+/* ========================================================
+Rồng Già
+========================================================*/
+
+var dragonHealth = 600;
+var dragonStr = 100;
+var dragonAgi = 15;
+var dragonInt = 80;
+
+var gameContinue = true;
+let round = 0;
+updateHUD();
+startArena();
+
+while (gameContinue) {
+    round++;
+    setRound(round);
+
+    // Lượt của Anh Hùng
+
+    var heroHit = Math.random() * 100 > dragonAgi;
+
+    if (heroHit) {
+
+        dragonHealth = dragonHealth - strength;
+
+        await showEvent(snapshot(), 'TRẢM LONG! Bạn gây sát thương ' + strength + ' điểm cho Rồng!');
+
+        var heroCritical = Math.random() * 100 < intel;
+
+        if (heroCritical) {
+
+            dragonHealth = dragonHealth - strength * 2;
+
+            await showEvent(snapshot(), 'CHÍ MẠNG! Bạn gây sát thương chí mạng thêm ' + strength * 2 + ' điểm cho Rồng!');
+        }
+    }
+    else {
+        await showEvent(snapshot(), 'XÍ HỤT! Rồng đã lượn tránh được đòn tấn công của Bạn!');
+    }
+
+    // Lượt của Rồng
+
+    var dragonHit = Math.random() * 100 > agility;
+
+    if (dragonHealth <= 0) {
+
+        gameContinue = false;
+
+        await showEvent(snapshot(), 'CHIẾN THẮNG!!! Chúc mừng bạn đã chiến thắng!!!');
+
+        level = 6;
+        xp += 600;
+
+        writeStory("<br>" + "BATTLE WON! Chúc mừng bạn đã đạt danh hiệu Dũng sĩ diệt Rồng!");
+
+        writeStory("<br>" + "LEVEL UP! Chúc mừng bạn lên cấp 6! XP +600");
+    }
+    else {
+
+        if (dragonHit) {
+
+            health = health - dragonStr;
+
+            await showEvent(snapshot(), 'HỎA CẦU! Rồng gây sát thương ' + dragonStr + ' điểm cho Bạn!');
+
+            var dragonCritical = Math.random() * 100 < dragonInt;
+
+            if (dragonCritical) {
+
+                health = health - dragonStr * 2;
+
+                await showEvent(snapshot(), 'CHÍ MẠNG! Rồng gây sát thương chí mạng thêm ' + dragonStr * 2 + ' điểm cho Bạn!');
+            }
+        }
+        else {
+            await showEvent(snapshot(), 'XÍ HỤT! Bạn đã tránh được đòn tấn công từ Rồng!');
+        }
+    }
+
+    // Kiểm tra kết quả của Anh Hùng
+
+    if (health <= 0) {
+
+        gameContinue = false;
+
+        await showEvent(snapshot(), 'THẤT BẠI!!! Hãy thử lại!');
+    }
+}
+/* END USER LOGIC */
+updateHUD();$('phase').textContent=dragonHealth<=0?'Chiến thắng':'Thất bại';
+const d=showModal(dragonHealth<=0?'Chiến thắng!':'Thất bại!',dragonHealth<=0?'Bạn đạt danh hiệu Dũng sĩ diệt Rồng.':'Hãy thử lại với một phân cấp khác.');const detail=document.createElement('p');detail.textContent='Cấp '+level+' · XP '+xp+' · '+currentRound+' lượt đấu';d.append(detail);const a=document.createElement('div');a.className='actions';const b=document.createElement('button');b.className='primary';b.textContent='Chơi lại';b.onclick=()=>location.reload();const c=document.createElement('button');c.textContent='Xem nhật ký';c.onclick=()=>{$('modal').hidden=true};a.append(b,c);d.append(a);b.focus();
+}
+$('start').onclick=()=>{if(started)return;started=true;initAudio();sound('click');runGame().catch(e=>{console.error(e);$('eventText').textContent='Lỗi: '+e.message;log(e.message,'bad')})};
+</script></body></html>
